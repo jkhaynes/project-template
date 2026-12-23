@@ -1,6 +1,6 @@
 # [PROJECT_NAME] Product Requirements
 
-<!-- Product-level PRD: the whole thing, not one feature. Individual features get their own spec via /speckit-specify in specs/. Keep this to what stays true across features. -->
+<!-- Product-level PRD: the whole thing, not one feature. Individual features get their own spec via /to-spec in specs/. Keep this to what stays true across features. -->
 
 **Status:** Draft | **Last updated:** [DATE]
 
@@ -23,7 +23,7 @@
 - [Thing that sounds related but is out of scope]
 
 ## Core Capabilities
-<!-- High level. Each one usually becomes one or more Spec Kit features. Release (v1 / v2 / later) keeps future ideas in the list without building them yet. -->
+<!-- High level. Each one usually becomes one or more features. Release (v1 / v2 / later) keeps future ideas in the list without building them yet. -->
 | # | Capability | Release | Priority | Spec |
 |---|------------|---------|----------|------|
 | 1 | [Capability] | v1 | Must | `specs/001-...` |

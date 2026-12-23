@@ -27,28 +27,27 @@ foreach ($f in $files) {
 }
 
 Write-Host "Checking tools..."
-foreach ($tool in @("git", "claude", "specify")) {
+foreach ($tool in @("git", "claude")) {
     if (-not (Get-Command $tool -ErrorAction SilentlyContinue)) {
         Write-Warning "$tool not found on PATH."
     }
 }
 if (-not (Get-Command python3 -ErrorAction SilentlyContinue)) {
-    Write-Warning "python3 not found. Spec Kit skills call 'python3'. Install Python or add a python3 alias."
+    Write-Warning "python3 not found. The merge gate and format hooks call 'python3'. Install Python or add a python3 alias."
 }
 
 if (-not $SkipPlugin -and (Get-Command claude -ErrorAction SilentlyContinue)) {
-    Write-Host "Installing Superpowers plugin (user scope)..."
-    claude plugin install superpowers@claude-plugins-official
+    Write-Host "Installing Matt Pocock's skills plugin (user scope)..."
+    claude plugin install mattpocock-skills@claude-plugins-official
 }
 
 Write-Host ""
 Write-Host "Done. Next:"
 Write-Host "  1. Fill in docs/prd.md (problem, users, goals, non-goals)"
-Write-Host "  2. Open Claude Code and run /speckit-constitution to tailor the constitution"
+Write-Host "  2. Tailor .specify/memory/constitution.md (fill the brackets, add principles from the PRD)"
 Write-Host "  3. Fill in the Commands and Stack sections of CLAUDE.md"
 Write-Host "  4. Fill in the same commands at the top of scripts/check.sh and scripts/check.ps1"
 Write-Host "  5. Uncomment your stack's setup step in .github/workflows/ci.yml"
-Write-Host "  6. Optional: map extensions to formatters in .claude/hooks/format.json (see format.example.json)"
-Write-Host "     and set review-paths in .claude/agents/reviewer-ux.md and reviewer-ui.md to your UI folders,"
-Write-Host "     and in reviewer-smells.md to your source folders"
-Write-Host "  7. First feature: /speckit-specify"
+Write-Host "  6. Optional: map extensions to formatters in .claude/hooks/format.json (see format.example.json),"
+Write-Host "     and set Review paths in REVIEW.md to your UI and source folders"
+Write-Host "  7. First feature: a worktree, then /grill-with-docs"
