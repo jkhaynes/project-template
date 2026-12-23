@@ -23,25 +23,24 @@ PY
 done
 
 echo "Checking tools..."
-for tool in git claude specify python3; do
+for tool in git claude python3; do
   command -v "$tool" >/dev/null 2>&1 || echo "WARNING: $tool not found on PATH."
 done
 
 if [[ "$SKIP_PLUGIN" != "--skip-plugin" ]] && command -v claude >/dev/null 2>&1; then
-  echo "Installing Superpowers plugin (user scope)..."
-  claude plugin install superpowers@claude-plugins-official
+  echo "Installing Matt Pocock's skills plugin (user scope)..."
+  claude plugin install mattpocock-skills@claude-plugins-official
 fi
 
 cat <<'MSG'
 
 Done. Next:
   1. Fill in docs/prd.md (problem, users, goals, non-goals)
-  2. Open Claude Code and run /speckit-constitution to tailor the constitution
+  2. Tailor .specify/memory/constitution.md (fill the brackets, add principles from the PRD)
   3. Fill in the Commands and Stack sections of CLAUDE.md
   4. Fill in the same commands at the top of scripts/check.sh and scripts/check.ps1
   5. Uncomment your stack's setup step in .github/workflows/ci.yml
-  6. Optional: map extensions to formatters in .claude/hooks/format.json (see format.example.json)
-     and set review-paths in .claude/agents/reviewer-ux.md and reviewer-ui.md to your UI folders,
-     and in reviewer-smells.md to your source folders
-  7. First feature: /speckit-specify
+  6. Optional: map extensions to formatters in .claude/hooks/format.json (see format.example.json),
+     and set Review paths in REVIEW.md to your UI and source folders
+  7. First feature: a worktree, then /grill-with-docs
 MSG
